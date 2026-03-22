@@ -1,0 +1,39 @@
+﻿@model List<TallerPractico3_DogAPI.Models.Breed>
+
+<div class="container text-center">
+    <h1>Razas de Perros</h1>
+
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+        @foreach (var dog in Model)
+        {
+            <div class="card p-3" style="width: 18rem;">
+                <h5>@dog.attributes.name</h5>
+
+                <a asp-action="Editex"
+                       asp-route-id="@dog.id"
+                       class="btn btn-primary">
+                    Ver Detalles
+                </a>
+            </div>
+        }
+    </div>
+
+    <!-- PAGINACIÓN -->
+    <div class="d-flex justify-content-center mt-4">
+
+        <a asp-action="Index"
+               asp-route-page="@(ViewBag.Page - 1)"
+               class="btn btn-secondary me-2 @(ViewBag.Page <= 1 ? "disabled" : "")">
+            Anterior
+        </a>
+
+        <span>Página @ViewBag.Page</span>
+
+        <a asp-action="Index"
+               asp-route-page="@(ViewBag.Page + 1)"
+               class="btn btn-secondary ms-2">
+            Siguiente
+        </a>
+
+    </div>
+</div>

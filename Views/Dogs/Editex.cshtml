@@ -1,0 +1,31 @@
+﻿@model TallerPractico3_DogAPI.Models.Breed
+
+<div class="container text-center">
+    <h1>@Model.attributes.name</h1>
+
+    <div class="card p-3 mx-auto" style="width: 30rem;">
+        <p><strong>Descripción:</strong> @Model.attributes.description</p>
+
+        <p>
+            <strong>Esperanza de vida:</strong>
+            @Model.attributes.life.min - @Model.attributes.life.max años
+        </p>
+
+        <p>
+            <strong>Peso macho:</strong>
+            @Model.attributes.male_weight.min - @Model.attributes.male_weight.max kg
+        </p>
+
+        <p>
+            <strong>Peso hembra:</strong>
+            @Model.attributes.female_weight.min - @Model.attributes.female_weight.max kg
+        </p>
+
+        <p>
+            <strong>Hipoalergénico:</strong>
+            @(Model.attributes.hypoallergenic ? "Sí" : "No")
+        </p>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary mt-3">Volver</a>
+</div>
